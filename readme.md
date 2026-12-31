@@ -51,7 +51,7 @@ F.A.L.L.O. es una herramienta de una sola página (sin instalación, sin servido
 
 ### Uso
 
-1. Abre `FALLO.html` en cualquier navegador moderno
+1. Abre https://sparks-eric.github.io/FALLO/ (o `FALLO.html` descargado) en cualquier navegador moderno
 2. Rellena los campos de cabecera (programa, episodio, fecha...)
 3. Pulsa **F1** para iniciar la sesión con T.C. IN
 4. Durante el visionado, usa **F3** para marcar errores y **F1/F2** para delimitar fragmentos
@@ -109,7 +109,7 @@ F.A.L.L.O. is a single-page web tool (no installation, no server required) desig
 
 ### Usage
 
-1. Open `FALLO.html` in any modern browser
+1. Open https://sparks-eric.github.io/FALLO/ (or a downloaded `FALLO.html`) in any modern browser
 2. Fill in the header fields (program, episode, date...)
 3. Press **F1** to start the session with T.C. IN
 4. During playback, use **F3** to mark errors and **F1/F2** to define segments

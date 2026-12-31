@@ -1,8 +1,10 @@
 // Service Worker para F.A.L.L.O - Finder And Logger of Lost Occurrences
 // Versión 1.0 - Soporte offline con cache de archivos
 
-const CACHE_NAME = 'fallo-v2';
+const CACHE_NAME = 'fallo-v3';
 const URLS_TO_CACHE = [
+    './',
+    './index.html',
     './FALLO.html',
     './manifest.json',
     './icons/icon-16.png',
