@@ -1338,6 +1338,7 @@
             <div class="controls-section">
                 <div class="controls">
                     <button class="btn btn-reset" id="btnUndo" data-i18n="btnUndo" data-i18n-title="btnUndoTitle" title="Ctrl+Z" disabled>↶ Desfés</button>
+                    <button class="btn btn-reset" id="btnRedo" data-i18n="btnRedo" data-i18n-title="btnRedoTitle" title="Ctrl+Y" disabled>↷ Refés</button>
                     <button class="btn btn-reset" id="btnReset" data-i18n="btnReset">Reinicia</button>
                     <button class="btn btn-export" id="btnExportSession" data-i18n="btnExportSession">Exportar Sessió</button>
                     <button class="btn btn-export" id="btnImportSession" data-i18n="btnImportSession">Importar Sessió</button>
@@ -1485,6 +1486,8 @@
                 btnReset: 'Reinicia',
                 btnUndo: '↶ Desfés',
                 btnUndoTitle: 'Desfés l\'última acció (Ctrl+Z)',
+                btnRedo: '↷ Refés',
+                btnRedoTitle: 'Refés l\'acció desfeta (Ctrl+Y)',
                 confirmReplace: 'Se substituirà la sessió actual (es guardarà a l\'historial). Continuar?',
                 alertNotSession: 'aquest fitxer no és una sessió de F.A.L.L.O.',
                 alertOutBeforeIn: 'El T.C. OUT no pot ser anterior al T.C. IN.',
@@ -1574,6 +1577,8 @@
                 btnReset: 'Reiniciar',
                 btnUndo: '↶ Deshacer',
                 btnUndoTitle: 'Deshacer la última acción (Ctrl+Z)',
+                btnRedo: '↷ Rehacer',
+                btnRedoTitle: 'Rehacer la acción deshecha (Ctrl+Y)',
                 confirmReplace: 'Se sustituirá la sesión actual (se guardará en el historial). ¿Continuar?',
                 alertNotSession: 'este archivo no es una sesión de F.A.L.L.O.',
                 alertOutBeforeIn: 'El T.C. OUT no puede ser anterior al T.C. IN.',
@@ -1663,6 +1668,8 @@
                 btnReset: 'Reset',
                 btnUndo: '↶ Undo',
                 btnUndoTitle: 'Undo the last action (Ctrl+Z)',
+                btnRedo: '↷ Redo',
+                btnRedoTitle: 'Redo the undone action (Ctrl+Y)',
                 confirmReplace: 'The current session will be replaced (it will be saved to history). Continue?',
                 alertNotSession: 'this file is not a F.A.L.L.O. session',
                 alertOutBeforeIn: 'T.C. OUT cannot be earlier than T.C. IN.',
@@ -2115,7 +2122,7 @@
             saveToStorage();
         }
 
-        // ---------- Deshacer ----------
+        // ---------- Deshacer / Rehacer ----------
         // Una pila por modo. Tipos de entrada:
         //   'marks'   solo la lista (ERROR, BLOC): el cronómetro sigue como está
         //   'adjust'  lista + lo que se sumó/restó al cronómetro (editar, borrar)
@@ -2123,6 +2130,7 @@
         //   'session' todo, cabecera incluida (reiniciar, importar, historial)
         const UNDO_MAX = 100;
         const undoStacks = { live: [], manual: [] };
+        const redoStacks = { live: [], manual: [] };
 
         function captureState() {
             return {
@@ -2142,18 +2150,25 @@
             const stack = undoStacks[tcMode];
             stack.push(entry);
             if (stack.length > UNDO_MAX) stack.shift();
+            redoStacks[tcMode].length = 0; // Una acción nueva descarta lo que se podía rehacer
             updateUndoButton();
             return entry;
         }
 
         function updateUndoButton() {
             document.getElementById('btnUndo').disabled = undoStacks[tcMode].length === 0;
+            document.getElementById('btnRedo').disabled = redoStacks[tcMode].length === 0;
         }
 
-        function undo() {
-            const entry = undoStacks[tcMode].pop();
+        function undo() { stepHistory(undoStacks, redoStacks); }
+        function redo() { stepHistory(redoStacks, undoStacks); }
+
+        // Aplica la última entrada de `from` y guarda en `to` la inversa
+        function stepHistory(from, to) {
+            const entry = from[tcMode].pop();
             if (!entry) return;
             const { kind, state, pausedDelta } = entry;
+            to[tcMode].push({ kind, state: captureState(), pausedDelta: -pausedDelta });
             const texts = new Map(marks.map((m) => [m.id, m.text]));
 
             marks = state.marks;
@@ -2860,6 +2875,7 @@
                     }
 
                     if (JSON.stringify(marks) !== JSON.stringify(marksBefore)) {
+                        redoStacks[tcMode].length = 0;
                         undoStacks[tcMode].push({
                             kind: 'adjust',
                             state: { ...captureState(), marks: marksBefore },
@@ -4142,9 +4158,14 @@ function downloadFile(blob, filename) {
         infoObservacions.addEventListener('change', saveToStorage);
 
         document.getElementById('btnUndo').addEventListener('click', undo);
+        document.getElementById('btnRedo').addEventListener('click', redo);
 
         // Para saber si en un campo se ha escrito algo desde que tiene el foco
-        document.addEventListener('focusin', (e) => { e.target.dataset.valueOnFocus = e.target.value ?? ''; });
+        document.addEventListener('focusin', (e) => {
+            e.target.dataset.valueOnFocus = e.target.value ?? '';
+            delete e.target.dataset.typed;
+        });
+        document.addEventListener('input', (e) => { e.target.dataset.typed = '1'; });
 
         // Atajos de teclado
         document.addEventListener('keydown', (e) => {
@@ -4156,6 +4177,17 @@ function downloadFile(blob, filename) {
                 if (!onboardOverlay.hidden || document.querySelector('[data-time-modal]')) return;
                 e.preventDefault();
                 if (!e.repeat) undo();
+                return;
+            }
+
+            // Ctrl+Y o Ctrl/Cmd+Mayús+Z: rehacer (o el rehacer nativo si se ha
+            // escrito en el campo)
+            const key = e.key.toLowerCase();
+            if ((e.ctrlKey || e.metaKey) && (e.shiftKey ? key === 'z' : key === 'y')) {
+                if (e.target.matches('input, textarea') && e.target.dataset.typed) return;
+                if (!onboardOverlay.hidden || document.querySelector('[data-time-modal]')) return;
+                e.preventDefault();
+                if (!e.repeat) redo();
                 return;
             }
 

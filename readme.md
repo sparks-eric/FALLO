@@ -20,7 +20,7 @@ F.A.L.L.O. es una herramienta de una sola página (sin instalación, sin servido
 - **Marcas de tipo ERROR** — para registrar fallos con su timecode exacto
 - **Marcas T.C. IN / T.C. OUT** — para delimitar fragmentos con entrada y salida
 - **BLOCs** — separadores con su timecode, para organizar la sesión por bloques o actos
-- **Deshacer** — la última acción (marcas, T.C. IN/OUT, borrados, ediciones, reinicio o importación)
+- **Deshacer y rehacer** — la última acción (marcas, T.C. IN/OUT, borrados, ediciones, reinicio o importación)
 - **Campos de cabecera** — programa, episodio, contenido, fecha de grabación y fecha de emisión
 - **Observaciones generales** de sesión
 - **Menú lateral con modo Directo / QC** — Directo usa la hora real del sistema y muestra la fecha de grabación; QC revisa un archivo ya grabado: se fija el T.C. de inicio a mano y se carga el vídeo
@@ -47,6 +47,7 @@ F.A.L.L.O. es una herramienta de una sola página (sin instalación, sin servido
 | `F4` | Añadir BLOC |
 | `Espacio` | Iniciar / pausar cronómetro |
 | `Ctrl+Z` / `Cmd+Z` | Deshacer |
+| `Ctrl+Y` / `Ctrl+Shift+Z` / `Cmd+Shift+Z` | Rehacer |
 | `Esc` | Salir del campo de texto activo |
 
 ### Uso
@@ -78,7 +79,7 @@ F.A.L.L.O. is a single-page web tool (no installation, no server required) desig
 - **ERROR marks** — log mistakes with their exact timecode
 - **T.C. IN / T.C. OUT marks** — define segments with in and out points
 - **BLOCs** — timecoded separators to organize the session by blocks or acts
-- **Undo** — reverts the last action (marks, T.C. IN/OUT, deletions, edits, reset or import)
+- **Undo and redo** — reverts or reapplies the last action (marks, T.C. IN/OUT, deletions, edits, reset or import)
 - **Header fields** — program name, episode, content, recording date and air date
 - **General session notes**
 - **Side menu with Live / QC mode** — Live uses the real system clock and shows the recording date field; QC reviews an already recorded file: set the start T.C. by hand, then load the video
@@ -105,6 +106,7 @@ F.A.L.L.O. is a single-page web tool (no installation, no server required) desig
 | `F4` | Add BLOC |
 | `Space` | Start / pause chronometer |
 | `Ctrl+Z` / `Cmd+Z` | Undo |
+| `Ctrl+Y` / `Ctrl+Shift+Z` / `Cmd+Shift+Z` | Redo |
 | `Esc` | Exit active text field |
 
 ### Usage
