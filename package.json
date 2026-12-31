@@ -1,0 +1,39 @@
+{
+  "name": "fallo",
+  "version": "1.0.0",
+  "description": "F.A.L.L.O. - Finder And Logger of Lost Occurrences. Herramienta profesional de registro de marcas de tiempo para postproducción y control de emisión.",
+  "main": "main.js",
+  "author": "Èric Castells",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.ericcastells.fallo",
+    "productName": "F.A.L.L.O.",
+    "artifactName": "${productName}-${version}-${os}-${arch}.${ext}",
+    "files": [
+      "FALLO.html",
+      "main.js",
+      "manifest.json",
+      "sw.js",
+      "icons/**/*",
+      "LICENSE"
+    ],
+    "win": {
+      "target": ["nsis", "zip"]
+    },
+    "mac": {
+      "target": "dmg"
+    },
+    "linux": {
+      "target": "AppImage"
+    }
+  }
+}
