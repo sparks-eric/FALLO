@@ -125,8 +125,8 @@ F.A.L.L.O. is a single-page web tool (no installation, no server required) desig
 
 ## Licencia / License
 
-© 2026 Èric Castells. [PolyForm Noncommercial 1.0.0](LICENSE).
+© 2026 Èric Castells. [PolyForm Noncommercial 1.0.0 o PolyForm Internal Use 1.0.0](LICENSE), según el uso.
 
-Gratis para uso personal y no comercial. No se puede vender. Para usarlo en una empresa o con fines comerciales hace falta una licencia aparte: pídela en https://github.com/sparks-eric
+Se puede usar gratis, tanto a título personal como dentro de una empresa. No se puede vender. Para venderlo o para cualquier otro uso hace falta una licencia aparte: pídela en https://github.com/sparks-eric
 
-Free for personal and noncommercial use. It may not be sold. Commercial use needs a separate license: request it at https://github.com/sparks-eric
+Free to use, both personally and inside a company. It may not be sold. Selling it, or any other use, needs a separate license: request it at https://github.com/sparks-eric
